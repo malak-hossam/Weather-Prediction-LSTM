@@ -1,0 +1,13 @@
+experiment:
+  name: univariate_lstm
+
+data:
+  target_col: meantemp
+  feature_cols:
+    - meantemp
+
+training:
+  lookback: 30
+  horizon: 1
+  dropout: 0.0
+

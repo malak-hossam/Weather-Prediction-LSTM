@@ -1,0 +1,39 @@
+experiment:
+  name: lstm_forecast
+
+data:
+  raw_dir: data/raw
+  train_file: DailyDelhiClimateTrain.csv
+  test_file: DailyDelhiClimateTest.csv
+  date_col: date
+  target_col: meantemp
+  feature_cols:
+    - meantemp
+  scaler: standard  # options: standard, minmax
+  missing_value_strategy: ffill_bfill
+
+training:
+  train_ratio: 0.75
+  val_ratio: 0.10
+  lookback: 30
+  horizon: 1
+  epochs: 40
+  batch_size: 32
+  learning_rate: 0.001
+  dropout: 0.0
+  early_stopping_patience: 7
+  reduce_lr:
+    enabled: true
+    factor: 0.5
+    patience: 3
+    min_lr: 0.000001
+
+runtime:
+  seed: 42
+  deterministic: true
+  verbose: 1
+
+outputs:
+  root_dir: outputs
+  plot_dpi: 120
+

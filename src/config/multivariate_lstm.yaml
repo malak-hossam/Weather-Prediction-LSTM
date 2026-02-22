@@ -1,0 +1,16 @@
+experiment:
+  name: multivariate_lstm
+
+data:
+  target_col: meantemp
+  feature_cols:
+    - meantemp
+    - humidity
+    - wind_speed
+    - meanpressure
+
+training:
+  lookback: 30
+  horizon: 1
+  dropout: 0.0
+
